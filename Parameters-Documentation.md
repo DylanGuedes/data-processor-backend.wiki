@@ -58,12 +58,14 @@ um arquivo JSON, ou um arquivo CSV.
 **JobScript**
 > Qual o JobScript relacionado a este template.
 
+## ProcessingJob
+**JobState**
+> Qual o estado desta tarefa de processamento. Alguns exemplos
+são: desconhecido, finalizado, erro.
 
-% \section*{ProcessingJob}
-% \begin{description}
-%   \item[JobState] Qual o estado desta tarefa de processamento. Alguns exemplos
-%     são: desconhecido, finalizado, erro.
-%   \item[Log] O log de processamento desta tarefa.
-%   \item[JobTemplate] Qual template está relacionado a este job de
-%     processamento.
-% \end{description}
+**Log**
+> O log de processamento desta tarefa.
+
+**JobTemplate**
+> Qual template está relacionado a este job de
+processamento.
