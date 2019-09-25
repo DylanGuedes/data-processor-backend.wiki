@@ -1,8 +1,13 @@
-# JSON-API Configuration
+# DataProcessor Usage
 
+Below we show a few examples on how to use DataProcessor REST backend.
+
+In the examples, we rely on [JSON-API Client Package](https://github.com/qvantel/jsonapi-client), which is a Python package that gives a nice-to-use API for REST servers. It is somewhat verbose, but, trust me, you just need to copy the schema shown below and then you will be on good hands.
+
+## Schema to use
 ```python
 from jsonapi_client import Session, Filter, ResourceTuple
-url = "http://localhost:4000/api/"
+url = "http://localhost:4000/api/" # data-processor-backend host
 models_schema = {
     'job_scripts': {
         'properties': {
@@ -45,7 +50,7 @@ models_schema = {
 s = Session(url, schema=models_schema)
 ```
 
-# Script and Template definition
+# Creating a template and a script
 
 ```python
 script = s.create('job_scripts')
@@ -73,7 +78,7 @@ template.commit()
 template_id = template.id
 ```
 
-# ProcessingJob Creation
+# Creating a ProcessingJob
 ```python
 hd = {'Accept': 'application/vnd.api+json', 'Content-Type': 'application/vnd.api+json'}
 endpoint = url + "job_templates/{0}/schedule".format(template_id)
@@ -81,7 +86,7 @@ r = requests.post(endpoint, headers=hd)
 job_id = r.json()['data']['id']
 ```
 
-# ProcessingJob Execution
+# Running a ProcessingJob (through Spark)
 ```python
 endpoint = dataprocessor_url + '/api/processing_jobs/{0}/run'.format(job_id)
 hd = {'Accept': 'application/vnd.api+json', 'Content-Type': 'application/vnd.api+json'}
