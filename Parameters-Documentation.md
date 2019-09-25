@@ -1,5 +1,7 @@
 # Parameters
 
+Here, we list a minor description (in portuguese) of every parameter used by DataProcessor components.
+
 ## JobScript
 **Title**
 > O título do script a ser criado.
